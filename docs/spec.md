@@ -97,7 +97,7 @@ The formula that turns raw stats into the bar values (e.g. Firepower 1337) is un
 - **Share by URL:** the whole build lives in the URL. Opening the link restores it. A Copy link button copies it. One link can also share the saved builds of every hero.
 - **Icons:** hex nodes in the tier colours. Inside each hex is the game's glyph for that mod (see [Images](#images)). Where no glyph is available yet, the hex shows our simple category glyph instead.
 - **Static site:** a Vite + Preact + TypeScript app that builds to plain HTML, CSS and JS in `dist/`. It can be hosted on any static host that answers unknown paths with `index.html`, at the root of a domain. The [link previews](#link-previews) of heroes and builds need the Vercel Function.
-- **Footer:** "fan-made, not affiliated with ZeptoLab". It also says that Bullet Echo and all game images used on the site are © ZeptoLab.
+- **Footer:** "fan-made, not affiliated with ZeptoLab". It also says that Bullet Echo and all game images used on the site are © ZeptoLab, and links to the source code on GitHub.
 
 ### How the builder is laid out
 The builder's sources are in `src/`: the logic is plain TypeScript in `src/lib/` and each part of the page below is a Preact component in `src/components/`. [development.md](development.md#project-structure) maps them.
