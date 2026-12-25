@@ -1,0 +1,589 @@
+{
+  "$schema": "../schema/hero.schema.json",
+  "id": "shenji",
+  "name": "Shenji",
+  "class": "enforcer",
+  "weaponType": "Shotgun",
+  "weaponName": "Shenji's Shotgun",
+  "description": "Shenji's shotgun is loaded with incendiary bullets that create ignition lines in their path. The Fire Hunter ability creates ignition zones!",
+  "tiers": {
+    "immortal": {
+      "hero": {
+        "power": 2002,
+        "health": 2596,
+        "damage": 599,
+        "armor": 798,
+        "pellets": 4,
+        "visionRange": 500,
+        "movementLoudnessRadius": 400,
+        "movementSpeed": 183,
+        "movementSpeedAiming": 37,
+        "piercingResistance": 7,
+        "armorValue": 798,
+        "armorResistance": 8
+      },
+      "ratings": {
+        "firepower": 1124,
+        "armorBreak": 233,
+        "fireRate": 346,
+        "ammoCapacity": 45,
+        "effectiveRange": 872,
+        "aimStability": 129
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 2396, "healthDamageModifier": 1.0, "armorPenetration": 15},
+        "armorBreak": {"piercingPower": 1, "armorDronesDamageModifier": 0.55},
+        "fireRate": {"fireRate": 2.5, "reloadTime": 4.0},
+        "ammoCapacity": {"magazineSize": 6},
+        "effectiveRange": {"firingRange": 250, "aimedFireRange": 250},
+        "aimStability": {
+          "fireSpread": 45,
+          "fireSpreadMoving": 10,
+          "aimedFireSpread": 30,
+          "aimingTime": 1.0,
+          "spreadFactor": 1.0
+        }
+      }
+    },
+    "divine": {
+      "hero": {
+        "power": 2032,
+        "health": 2629,
+        "damage": 606,
+        "armor": 808,
+        "pellets": 4,
+        "visionRange": 500,
+        "movementLoudnessRadius": 400,
+        "movementSpeed": 183,
+        "movementSpeedAiming": 37,
+        "piercingResistance": 7,
+        "armorValue": 808,
+        "armorResistance": 8
+      },
+      "ratings": {
+        "firepower": 1132,
+        "armorBreak": 233,
+        "fireRate": 346,
+        "ammoCapacity": 45,
+        "effectiveRange": 872,
+        "aimStability": 129
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 2424, "healthDamageModifier": 1.0, "armorPenetration": 15},
+        "armorBreak": {"piercingPower": 1, "armorDronesDamageModifier": 0.55},
+        "fireRate": {"fireRate": 2.5, "reloadTime": 4.0},
+        "ammoCapacity": {"magazineSize": 6},
+        "effectiveRange": {"firingRange": 250, "aimedFireRange": 250},
+        "aimStability": {
+          "fireSpread": 45,
+          "fireSpreadMoving": 10,
+          "aimedFireSpread": 30,
+          "aimingTime": 1.0,
+          "spreadFactor": 1.0
+        }
+      }
+    }
+  },
+  "weaponTuning": {
+    "muzzles": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Flame I",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Flame II",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -4, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Flame III",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -7, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Flame IV",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -9, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Sludgehelm I",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Sludgehelm II",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Sludgehelm III",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Sludgehelm IV",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 14, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Fumecrate I",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Fumecrate II",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Fumecrate III",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Fumecrate IV",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Sparta",
+          "modifications": [
+            {"stat": "fireRate", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "reloadTime", "unit": "percentage", "value": -10, "impact": "positive"},
+            {"stat": "spreadFactor", "unit": "percentage", "value": 15, "impact": "negative"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": -5, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Torrentra",
+          "modifications": [
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "spreadFactor", "unit": "percentage", "value": 15, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "sights": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Veindrum I",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Veindrum II",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Veindrum III",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Veindrum IV",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Void I",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Void II",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Void III",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Void IV",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Glimveil I",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 1, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Glimveil II",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 2, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Glimveil III",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 3, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Glimveil IV",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "spreadFactor", "unit": "percentage", "value": 14, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Athena",
+          "modifications": [
+            {"stat": "fireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Deimos",
+          "modifications": [
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "piercingPower", "unit": "fixed", "value": 5, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "spreadFactor", "unit": "percentage", "value": 15, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "springs": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Fragger I",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Fragger II",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Fragger III",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Fragger IV",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Corthusk I",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Corthusk II",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Corthusk III",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Corthusk IV",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Pyre I",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 3, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Pyre II",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "reloadTime", "unit": "percentage", "value": 4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Pyre III",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 5, "impact": "positive"},
+              {"stat": "reloadTime", "unit": "percentage", "value": 7, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Pyre IV",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 6, "impact": "positive"},
+              {"stat": "reloadTime", "unit": "percentage", "value": 9, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Atreus",
+          "modifications": [
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": -5, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Sindri",
+          "modifications": [
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "reloadTime", "unit": "percentage", "value": 10, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "grips": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Palegrit I",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Palegrit II",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Palegrit III",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Palegrit IV",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Harkspur I",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 1, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Harkspur II",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 2, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Harkspur III",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 3, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Harkspur IV",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Nethervein I",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 9, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Nethervein II",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 12, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Nethervein III",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 15, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Nethervein IV",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 18, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Chaos",
+          "modifications": [
+            {"stat": "fireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "piercingPower", "unit": "fixed", "value": 5, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Fury",
+          "modifications": [
+            {"stat": "piercingPower", "unit": "fixed", "value": 5, "impact": "positive"},
+            {"stat": "firingRange", "unit": "fixed", "value": 21, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"}
+          ]
+        }
+      ]
+    }
+  }
+}

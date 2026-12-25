@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bullet Echo gear catalogue",
+  "description": "Every gear piece and gear set the gear builder can offer: type, slot, who can wear it, its effects per gear rank, and set bonuses. One file, gears.json. Weapon stat ids come from config.json, rank ids from the hero schema, hero ids from roster.json.",
+  "type": "object",
+  "required": ["stats", "sets", "pieces"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "stats": {
+      "description": "Display names for the gear stats that config.json doesn't list. Weapon stats keep their config.json names.",
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/gearStatId" },
+          "name": { "description": "Name as the game shows it.", "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "sets": {
+      "description": "Gear sets and their bonuses. A piece joins a set through its set field.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/set" }
+    },
+    "pieces": {
+      "description": "Every gear piece.",
+      "type": "array",
+      "items": { "$ref": "#/$defs/piece" }
+    },
+    "upgradeCosts": {
+      "description": "Cost to upgrade one piece to the next rank, per gear type: copies of the same piece plus Nuts. Divine is the max rank, so it has no step. A type without known costs is left out.",
+      "type": "object",
+      "propertyNames": { "$ref": "#/$defs/gearType" },
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 10,
+        "maxItems": 10,
+        "items": {
+          "type": "object",
+          "required": ["from", "copies", "nuts"],
+          "additionalProperties": false,
+          "properties": {
+            "from": { "description": "The rank the piece is upgraded from; it goes to the next rank.", "$ref": "#/$defs/rankId" },
+            "copies": { "description": "Copies of the same piece.", "type": "integer", "minimum": 1 },
+            "nuts": { "type": "integer", "minimum": 1 }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+    "gearType": {
+      "description": "common: any hero. class: heroes of one class (weaponry gear). personal: one hero. squad: one hero's piece for the 3 Squad Gear slots; the effect also covers allies within range.",
+      "enum": ["common", "class", "personal", "squad"]
+    },
+    "privateSlot": { "enum": ["head", "body", "arm", "leg", "rings", "gadgets"] },
+    "squadSlot": { "enum": ["injector", "generator", "exploder"] },
+    "rankId": {
+      "description": "Gear uses the same 11 ranks as hero tiers.",
+      "$ref": "hero.schema.json#/$defs/heroTierId"
+    },
+    "gearStatId": {
+      "description": "Stats gear can change that aren't weapon stats in config.json. ability is a hero-specific effect described in text.",
+      "enum": [
+        "health",
+        "armor",
+        "weaponDamage",
+        "healthRegen",
+        "armorRegen",
+        "armorResistance",
+        "visionRange",
+        "movementSpeed",
+        "movementSpeedAiming",
+        "movementLoudnessRadius",
+        "recoil",
+        "ammoPickupTime",
+        "upgradePickupTime",
+        "ignitionLineArmorPenetration",
+        "crateOpeningTime",
+        "modeSwitchTime",
+        "overheatTime",
+        "ability"
+      ]
+    },
+    "statId": {
+      "anyOf": [
+        { "$ref": "config.schema.json#/$defs/statId" },
+        { "$ref": "#/$defs/gearStatId" }
+      ]
+    },
+    "wearers": {
+      "description": "Who can wear it. Left out when any hero can.",
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+        "classes": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "config.schema.json#/$defs/classId" }
+        },
+        "heroes": {
+          "description": "Hero ids from roster.json.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "required": ["stat", "unit"],
+      "additionalProperties": false,
+      "properties": {
+        "stat": { "$ref": "#/$defs/statId" },
+        "unit": { "$ref": "config.schema.json#/$defs/unit" },
+        "values": {
+          "description": "The change per gear rank, with the game's sign and without the % sign: -5% is -5. Only known ranks are listed; an empty object means the values are unknown.",
+          "type": "object",
+          "propertyNames": { "$ref": "#/$defs/rankId" },
+          "additionalProperties": { "type": "number" }
+        },
+        "value": { "description": "Set bonuses: one change that doesn't depend on gear rank, with the game's sign and without the % sign. Use instead of values.", "type": "number" },
+        "text": { "description": "The effect as the game words it. Required for ability effects.", "type": "string", "minLength": 1 },
+        "range": { "description": "Squad effects: how far the effect reaches, in game distance units, e.g. 400. It covers allies or enemies within it.", "type": "number", "exclusiveMinimum": 0 },
+        "heroes": {
+          "description": "Hero ids the effect applies to, when only some wearers get it, e.g. Lynx's mode switching time. Left out when it applies to every wearer.",
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "$ref": "#/$defs/id" }
+        }
+      },
+      "oneOf": [{ "required": ["values"] }, { "required": ["value"] }],
+      "if": { "properties": { "stat": { "const": "ability" } } },
+      "then": { "required": ["text"] }
+    },
+    "piece": {
+      "type": "object",
+      "required": ["id", "name", "type", "slot", "effects"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "Glossary slug, e.g. combatHeadband.", "$ref": "#/$defs/id" },
+        "name": { "description": "Name as the game shows it.", "type": "string", "minLength": 1 },
+        "type": { "$ref": "#/$defs/gearType" },
+        "slot": { "anyOf": [{ "$ref": "#/$defs/privateSlot" }, { "$ref": "#/$defs/squadSlot" }] },
+        "set": { "description": "Id of the set the piece belongs to.", "$ref": "#/$defs/id" },
+        "slugId": { "description": "Common pieces only: the piece's code in share links, c1 to c5 per slot. Links have no room for more. Set pieces take theirs from the set.", "type": "string", "pattern": "^c[1-5]$" },
+        "wearers": { "$ref": "#/$defs/wearers" },
+        "effects": {
+          "description": "What the piece changes. Empty while unknown.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/effect" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "common" } } },
+          "then": {
+            "required": ["slugId"],
+            "properties": { "slot": { "$ref": "#/$defs/privateSlot" } },
+            "not": { "anyOf": [{ "required": ["set"] }, { "required": ["wearers"] }] }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "class" } } },
+          "then": {
+            "required": ["set", "wearers"],
+            "properties": {
+              "slot": { "$ref": "#/$defs/privateSlot" },
+              "wearers": { "type": "object", "required": ["classes"], "properties": { "classes": { "type": "array", "maxItems": 1 } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "personal" } } },
+          "then": {
+            "required": ["set", "wearers"],
+            "properties": {
+              "slot": { "$ref": "#/$defs/privateSlot" },
+              "wearers": { "type": "object", "required": ["heroes"], "properties": { "heroes": { "type": "array", "maxItems": 1 } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "squad" } } },
+          "then": {
+            "required": ["set", "wearers"],
+            "properties": {
+              "slot": { "$ref": "#/$defs/squadSlot" },
+              "wearers": { "type": "object", "required": ["heroes"], "properties": { "heroes": { "type": "array", "maxItems": 1 } } }
+            }
+          }
+        }
+      ]
+    },
+    "set": {
+      "type": "object",
+      "required": ["id", "name", "type", "slugId", "bonuses"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "description": "Glossary slug, e.g. bionicY or stalkerAnarch.", "$ref": "#/$defs/id" },
+        "name": { "description": "Name as the game shows it.", "type": "string", "minLength": 1 },
+        "type": { "enum": ["class", "personal", "squad"] },
+        "slugId": { "description": "The set's code in share links: a type letter and an index, w1 for a class (weaponry) set, p1 for a personal set, s1 for a squad set. Links have no room for more. Its pieces use it.", "type": "string", "pattern": "^[wps]1$" },
+        "wearers": { "$ref": "#/$defs/wearers" },
+        "bonuses": {
+          "description": "Extra effects unlocked by wearing several pieces of the set, lowest piece count first. Empty while unknown.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/bonus" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "type": { "const": "class" } } },
+          "then": {
+            "required": ["wearers"],
+            "properties": {
+              "slugId": { "pattern": "^w" },
+              "wearers": { "type": "object", "required": ["classes"], "properties": { "classes": { "type": "array", "maxItems": 1 } } }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "enum": ["personal", "squad"] } } },
+          "then": {
+            "required": ["wearers"],
+            "properties": { "wearers": { "type": "object", "required": ["heroes"], "properties": { "heroes": { "type": "array", "maxItems": 1 } } } }
+          }
+        },
+        {
+          "if": { "properties": { "type": { "const": "personal" } } },
+          "then": { "properties": { "slugId": { "pattern": "^p" } } }
+        },
+        {
+          "if": { "properties": { "type": { "const": "squad" } } },
+          "then": { "properties": { "slugId": { "pattern": "^s" } } }
+        }
+      ]
+    },
+    "bonus": {
+      "type": "object",
+      "required": ["pieces", "effects"],
+      "additionalProperties": false,
+      "properties": {
+        "pieces": { "description": "Pieces of the set that must be worn: 2, 4 or 6 for class and personal sets, 3 for squad gear.", "type": "integer", "minimum": 2, "maximum": 6 },
+        "effects": {
+          "description": "Effects this step adds, in the same shape as piece effects. A bonus that doesn't change with gear rank uses value instead of values. Empty while unknown.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/effect" }
+        }
+      }
+    }
+  }
+}

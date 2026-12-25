@@ -1,0 +1,146 @@
+/* Mod picker: the tree, the selected mod and effect rows. */
+.tree {
+  display: block;
+  width: 100%;
+  max-width: 280px;
+  height: auto;
+  margin: 0 auto;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+}
+.conn {
+  stroke: #2a4c9e;
+  stroke-width: 4;
+}
+.conn.is-lit {
+  stroke: #bfe0ff;
+}
+.node {
+  cursor: pointer;
+  outline: none;
+}
+.node .hx-o {
+  fill: #0a1a48;
+  stroke: var(--tc);
+  stroke-width: 3;
+  stroke-opacity: 0.5;
+}
+.node .hx-i {
+  fill: rgba(255, 255, 255, 0.03);
+}
+.node .glyph {
+  color: color-mix(in srgb, var(--tc) 55%, #0a1a48);
+}
+.node:hover .hx-o {
+  stroke-opacity: 1;
+  stroke-width: 4;
+}
+.node.is-lit .hx-o {
+  stroke-opacity: 1;
+}
+.node.is-lit .hx-i {
+  fill: color-mix(in srgb, var(--tc) 40%, #0a1a48);
+}
+.node.is-lit .glyph {
+  color: #fff;
+}
+.node .sprite {
+  opacity: 0.42;
+}
+.node.is-lit .sprite {
+  opacity: 1;
+}
+.node .ring {
+  fill: none;
+  stroke: none;
+  stroke-width: 2;
+}
+.node.is-sel .ring {
+  stroke: #fff;
+}
+.node:focus-visible .ring {
+  stroke: #fff;
+  stroke-dasharray: 6 4;
+}
+.node .check circle {
+  fill: #36c24a;
+  stroke: #0a1a48;
+  stroke-width: 2;
+}
+.node .check path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.node .marker {
+  fill: #fff;
+}
+.hint-touch {
+  display: none;
+}
+@media (hover: none) {
+  .hint-mouse {
+    display: none;
+  }
+  .hint-touch {
+    display: inline;
+  }
+}
+
+/* selected mod, under the tree */
+.sel {
+  margin: 12px 12px 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+.sel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 6px;
+}
+.sel-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin-top: 12px;
+}
+.sel-actions .hint {
+  margin: 0;
+}
+.sel-hints {
+  flex: 1 1 150px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+/* effect rows: one effect per line, value on the right */
+.fx {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.fx li,
+.fxrow {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  padding: 2px 0;
+  font-size: 15px;
+  line-height: 1.35;
+}
+.fx b,
+.fxrow b {
+  font-weight: 500;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}

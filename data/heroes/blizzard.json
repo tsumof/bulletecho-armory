@@ -1,0 +1,589 @@
+{
+  "$schema": "../schema/hero.schema.json",
+  "id": "blizzard",
+  "name": "Blizzard",
+  "class": "sniper",
+  "weaponType": "Sniper Rifle",
+  "weaponName": "Blizzard's Sniper Rifle",
+  "description": "Blizzard is armed with the burst shooting sniper rifle and the landmines that can freeze her enemies and cause the frostbite effect.",
+  "tiers": {
+    "immortal": {
+      "hero": {
+        "power": 2002,
+        "health": 741,
+        "damage": 556,
+        "armor": 1539,
+        "pellets": 1,
+        "visionRange": 620,
+        "movementLoudnessRadius": 300,
+        "movementSpeed": 178,
+        "movementSpeedAiming": 89,
+        "piercingResistance": 4,
+        "armorValue": 1539,
+        "armorResistance": 6
+      },
+      "ratings": {
+        "firepower": 899,
+        "armorBreak": 1115,
+        "fireRate": 484,
+        "ammoCapacity": 113,
+        "effectiveRange": 1253,
+        "aimStability": 477
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 556, "healthDamageModifier": 1.0, "armorPenetration": 65},
+        "armorBreak": {"piercingPower": 8, "armorDronesDamageModifier": 2.0},
+        "fireRate": {"fireRate": 5.0, "reloadTime": 4.0},
+        "ammoCapacity": {"magazineSize": 15},
+        "effectiveRange": {"firingRange": 280, "aimedFireRange": 440},
+        "aimStability": {
+          "fireSpread": 25,
+          "fireSpreadMoving": 5,
+          "aimedFireSpread": 5,
+          "aimingTime": 0.3,
+          "spreadFactor": 1.0
+        }
+      }
+    },
+    "divine": {
+      "hero": {
+        "power": 2032,
+        "health": 750,
+        "damage": 562,
+        "armor": 1560,
+        "pellets": 1,
+        "visionRange": 620,
+        "movementLoudnessRadius": 300,
+        "movementSpeed": 178,
+        "movementSpeedAiming": 89,
+        "piercingResistance": 4,
+        "armorValue": 1560,
+        "armorResistance": 6
+      },
+      "ratings": {
+        "firepower": 901,
+        "armorBreak": 1115,
+        "fireRate": 484,
+        "ammoCapacity": 113,
+        "effectiveRange": 1253,
+        "aimStability": 477
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 562, "healthDamageModifier": 1.0, "armorPenetration": 65},
+        "armorBreak": {"piercingPower": 8, "armorDronesDamageModifier": 2.0},
+        "fireRate": {"fireRate": 5.0, "reloadTime": 4.0},
+        "ammoCapacity": {"magazineSize": 15},
+        "effectiveRange": {"firingRange": 280, "aimedFireRange": 440},
+        "aimStability": {
+          "fireSpread": 25,
+          "fireSpreadMoving": 5,
+          "aimedFireSpread": 5,
+          "aimingTime": 0.3,
+          "spreadFactor": 1.0
+        }
+      }
+    }
+  },
+  "weaponTuning": {
+    "muzzles": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Venus I",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 3, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Venus II",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Venus III",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 5, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Venus IV",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 6, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Ceres I",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Ceres II",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Ceres III",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Ceres IV",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Jaguar I",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 9, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Jaguar II",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 12, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Jaguar III",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 15, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Jaguar IV",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 18, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Nano",
+          "modifications": [
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Lowlight",
+          "modifications": [
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "firingRange", "unit": "fixed", "value": 21, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": -5, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "sights": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Wreckborn I",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Wreckborn II",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Wreckborn III",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Wreckborn IV",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 14, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Ashdrift I",
+            "modifications": [
+              {"stat": "aimedFireRange", "unit": "fixed", "value": 10, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Ashdrift II",
+            "modifications": [
+              {"stat": "aimedFireRange", "unit": "fixed", "value": 12, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Ashdrift III",
+            "modifications": [
+              {"stat": "aimedFireRange", "unit": "fixed", "value": 15, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Ashdrift IV",
+            "modifications": [
+              {"stat": "aimedFireRange", "unit": "fixed", "value": 17, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Frenzy I",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Frenzy II",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Frenzy III",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Frenzy IV",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Gearshade",
+          "modifications": [
+            {"stat": "fireRate", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": 20, "impact": "positive"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": 15, "impact": "negative"},
+            {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Protocol",
+          "modifications": [
+            {"stat": "aimedFireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": 20, "impact": "positive"},
+            {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "springs": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Jade I",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Jade II",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -4, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Jade III",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -7, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Jade IV",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -9, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Omen I",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 3, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Omen II",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Omen III",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 5, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Omen IV",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 6, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Protector I",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Protector II",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Protector III",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -9, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Protector IV",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Chrome",
+          "modifications": [
+            {"stat": "reloadTime", "unit": "percentage", "value": -10, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Drillgate",
+          "modifications": [
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "grips": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Viseborn I",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Viseborn II",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Viseborn III",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Viseborn IV",
+            "modifications": [
+              {"stat": "fireRate", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Quartz I",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Quartz II",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Quartz III",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Quartz IV",
+            "modifications": [
+              {"stat": "aimedFireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Spinter I",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Spinter II",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Spinter III",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Spinter IV",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -14, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Coldbrace",
+          "modifications": [
+            {"stat": "fireRate", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "aimedFireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Sternhook",
+          "modifications": [
+            {"stat": "aimedFireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -16, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -16, "impact": "negative"}
+          ]
+        }
+      ]
+    }
+  }
+}

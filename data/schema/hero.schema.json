@@ -1,0 +1,241 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bullet Echo hero",
+  "description": "One hero: details, base parameters per hero tier as the hero screen shows them, and the weapon mod tree. Every Weapon Tuning category has 3 lines of 4 tiers and 2 Mythic mods. A mod's place in the arrays is its place in the tree.",
+  "type": "object",
+  "required": ["id", "name", "class", "weaponType", "weaponTuning"],
+  "dependentRequired": { "tiers": ["weaponName", "description"] },
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "id": { "description": "Hero slug from the glossary, e.g. sparkle. Also the file name.", "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "class": { "$ref": "config.schema.json#/$defs/classId" },
+    "weaponType": { "description": "Weapon type as the Weapon Tuning panel and the hero screen show it, e.g. Shotgun.", "type": "string", "minLength": 1 },
+    "weaponName": { "description": "The weapon's name above the rating bars, e.g. Lynx's Sniper Bow. Left out while the hero has no stats.", "type": "string", "minLength": 1 },
+    "description": { "description": "The hero's description paragraph, in sentence case. Left out while the hero has no stats.", "type": "string", "minLength": 1 },
+    "modes": {
+      "description": "Modes the hero switches between, e.g. Lynx's hip fire and sniper shot, in the order the game prints paired values. A per-mode value's index i belongs to modes[i]. Left out when the hero has no modes.",
+      "type": "array",
+      "minItems": 2,
+      "items": { "$ref": "#/$defs/mode" }
+    },
+    "tiers": {
+      "description": "Base parameters per hero tier, keyed by tier id. Left out while the hero has no stats.",
+      "type": "object",
+      "minProperties": 1,
+      "propertyNames": { "$ref": "#/$defs/heroTierId" },
+      "additionalProperties": { "$ref": "#/$defs/heroTier" }
+    },
+    "weaponTuning": {
+      "description": "The weapon mod tree, one entry per Weapon Tuning category.",
+      "type": "object",
+      "required": ["muzzles", "sights", "springs", "grips"],
+      "additionalProperties": false,
+      "properties": {
+        "muzzles": { "$ref": "#/$defs/category" },
+        "sights": { "$ref": "#/$defs/category" },
+        "springs": { "$ref": "#/$defs/category" },
+        "grips": { "$ref": "#/$defs/category" }
+      }
+    }
+  },
+  "$defs": {
+    "category": {
+      "type": "object",
+      "required": ["lines", "mythic"],
+      "additionalProperties": false,
+      "properties": {
+        "lines": {
+          "description": "The left, middle and right line.",
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "items": { "$ref": "#/$defs/line" }
+        },
+        "mythic": {
+          "description": "The left and right Mythic mod.",
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 2,
+          "items": { "$ref": "#/$defs/mod", "properties": { "tier": { "const": "Mythic" } } }
+        }
+      }
+    },
+    "line": {
+      "description": "Tiers I, II, III and IV of one line, in that order.",
+      "type": "array",
+      "minItems": 4,
+      "prefixItems": [
+        { "$ref": "#/$defs/mod", "properties": { "tier": { "const": "I" } } },
+        { "$ref": "#/$defs/mod", "properties": { "tier": { "const": "II" } } },
+        { "$ref": "#/$defs/mod", "properties": { "tier": { "const": "III" } } },
+        { "$ref": "#/$defs/mod", "properties": { "tier": { "const": "IV" } } }
+      ],
+      "items": false
+    },
+    "mod": {
+      "type": "object",
+      "required": ["tier", "name", "modifications"],
+      "additionalProperties": false,
+      "properties": {
+        "tier": { "$ref": "config.schema.json#/$defs/tierId" },
+        "name": { "description": "Mod name as the game shows it, e.g. Brick IV. Empty while unknown.", "type": "string" },
+        "modifications": {
+          "description": "What the mod changes. Empty while unknown.",
+          "type": "array",
+          "maxItems": 4,
+          "items": { "$ref": "#/$defs/modification" }
+        }
+      }
+    },
+    "modification": {
+      "type": "object",
+      "required": ["stat", "unit", "value", "impact"],
+      "additionalProperties": false,
+      "properties": {
+        "stat": { "$ref": "config.schema.json#/$defs/statId" },
+        "unit": { "$ref": "config.schema.json#/$defs/unit" },
+        "value": {
+          "description": "The change with the game's sign, without the % sign: -7% is -7, +18 is 18.",
+          "type": "number"
+        },
+        "impact": {
+          "description": "Whether this change helps or hurts the player, as the game colours it: positive (green) or negative (red).",
+          "enum": ["positive", "negative"]
+        }
+      }
+    },
+    "heroTierId": {
+      "description": "The 11 hero tiers, lowest first.",
+      "enum": ["common", "rare", "epic", "legendary", "mythic", "supreme", "ultimate", "celestial", "stellar", "immortal", "divine"]
+    },
+    "mode": {
+      "type": "object",
+      "required": ["id", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[a-z][a-zA-Z0-9]*$" },
+        "name": { "type": "string", "minLength": 1 }
+      }
+    },
+    "value": {
+      "description": "A parameter value, without its unit.",
+      "oneOf": [
+        { "description": "One value: shared by all modes, or the only value when the hero has no modes.", "type": "number" },
+        { "description": "One value per mode, printed as 'a / b'. Index i belongs to modes[i].", "type": "array", "minItems": 2, "items": { "type": "number" } },
+        { "description": "The game shows '-': the weapon has no such parameter, e.g. Lynx's reload time.", "type": "null" }
+      ]
+    },
+    "heroTier": {
+      "type": "object",
+      "required": ["hero", "ratings", "weapon"],
+      "additionalProperties": false,
+      "properties": {
+        "hero": { "$ref": "#/$defs/heroParameters" },
+        "ratings": { "$ref": "#/$defs/ratings" },
+        "weapon": { "$ref": "#/$defs/weapon" }
+      }
+    },
+    "heroParameters": {
+      "description": "The hero overview and the Hero Parameters rows. The overview values are optional because some screens don't show them.",
+      "type": "object",
+      "required": ["visionRange", "movementLoudnessRadius", "movementSpeed", "movementSpeedAiming", "piercingResistance", "armorValue", "armorResistance"],
+      "additionalProperties": false,
+      "properties": {
+        "power": { "description": "Power.", "type": "integer", "minimum": 0 },
+        "health": { "description": "Health.", "type": "integer", "minimum": 0 },
+        "damage": { "description": "Damage, per pellet for weapons that fire several.", "type": "integer", "minimum": 0 },
+        "armor": { "description": "Armor. Equals armorValue.", "type": "integer", "minimum": 0 },
+        "pellets": { "description": "Derived, not shown in game: weapon.firepower.damagePerShot / damage. Left out when damage is unknown.", "type": "integer", "minimum": 1 },
+        "visionRange": { "description": "Hero Vision Range, in game distance units.", "$ref": "#/$defs/value" },
+        "movementLoudnessRadius": { "description": "Hero Max Movement Loudness Radius, in game distance units.", "$ref": "#/$defs/value" },
+        "movementSpeed": { "description": "Hero Max Movement Speed.", "$ref": "#/$defs/value" },
+        "movementSpeedAiming": { "description": "Hero Max Movement Speed When Aiming.", "$ref": "#/$defs/value" },
+        "piercingResistance": { "description": "Hero Piercing Resistance.", "$ref": "#/$defs/value" },
+        "armorValue": { "description": "Armor Value.", "$ref": "#/$defs/value" },
+        "armorResistance": { "description": "Armor Resistance.", "$ref": "#/$defs/value" }
+      }
+    },
+    "ratings": {
+      "description": "The 6 weapon rating bars.",
+      "type": "object",
+      "required": ["firepower", "armorBreak", "fireRate", "ammoCapacity", "effectiveRange", "aimStability"],
+      "additionalProperties": false,
+      "properties": {
+        "firepower": { "type": "number" },
+        "armorBreak": { "type": "number" },
+        "fireRate": { "type": "number" },
+        "ammoCapacity": { "type": "number" },
+        "effectiveRange": { "type": "number" },
+        "aimStability": { "type": "number" }
+      }
+    },
+    "weapon": {
+      "description": "The weapon rows, grouped under the rating they feed, as the game groups them. Row keys are config.json stat ids.",
+      "type": "object",
+      "required": ["firepower", "armorBreak", "fireRate", "ammoCapacity", "effectiveRange", "aimStability"],
+      "additionalProperties": false,
+      "properties": {
+        "firepower": {
+          "type": "object",
+          "required": ["damagePerShot", "healthDamageModifier", "armorPenetration"],
+          "additionalProperties": false,
+          "properties": {
+            "damagePerShot": { "description": "Damage of one shot, all pellets together.", "$ref": "#/$defs/value" },
+            "healthDamageModifier": { "description": "Multiplier: X1.00 is 1.", "$ref": "#/$defs/value" },
+            "armorPenetration": { "$ref": "#/$defs/value" }
+          }
+        },
+        "armorBreak": {
+          "type": "object",
+          "required": ["piercingPower", "armorDronesDamageModifier"],
+          "additionalProperties": false,
+          "properties": {
+            "piercingPower": { "$ref": "#/$defs/value" },
+            "armorDronesDamageModifier": { "description": "Multiplier: X1.90 is 1.9.", "$ref": "#/$defs/value" }
+          }
+        },
+        "fireRate": {
+          "type": "object",
+          "required": ["fireRate", "reloadTime"],
+          "additionalProperties": false,
+          "properties": {
+            "fireRate": { "description": "Shots per second. The game prints an 'S' after it.", "$ref": "#/$defs/value" },
+            "reloadTime": { "description": "Seconds.", "$ref": "#/$defs/value" },
+            "coolingTime": { "description": "Seconds, for weapons that cool down instead of reloading.", "$ref": "#/$defs/value" }
+          }
+        },
+        "ammoCapacity": {
+          "type": "object",
+          "required": ["magazineSize"],
+          "additionalProperties": false,
+          "properties": {
+            "magazineSize": { "description": "Rounds.", "$ref": "#/$defs/value" }
+          }
+        },
+        "effectiveRange": {
+          "type": "object",
+          "required": ["firingRange", "aimedFireRange"],
+          "additionalProperties": false,
+          "properties": {
+            "firingRange": { "description": "Game distance units.", "$ref": "#/$defs/value" },
+            "aimedFireRange": { "description": "Game distance units.", "$ref": "#/$defs/value" }
+          }
+        },
+        "aimStability": {
+          "type": "object",
+          "required": ["fireSpread", "fireSpreadMoving", "aimedFireSpread", "aimingTime", "spreadFactor"],
+          "additionalProperties": false,
+          "properties": {
+            "fireSpread": { "description": "Degrees.", "$ref": "#/$defs/value" },
+            "fireSpreadMoving": { "description": "Degrees added while moving. The game prints a '+' before it.", "$ref": "#/$defs/value" },
+            "aimedFireSpread": { "description": "Degrees.", "$ref": "#/$defs/value" },
+            "aimingTime": { "description": "Seconds.", "$ref": "#/$defs/value" },
+            "spreadFactor": { "description": "Plain factor, no unit.", "$ref": "#/$defs/value" }
+          }
+        }
+      }
+    }
+  }
+}

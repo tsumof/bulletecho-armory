@@ -1,0 +1,589 @@
+{
+  "$schema": "../schema/hero.schema.json",
+  "id": "jackie",
+  "name": "Jackie",
+  "class": "enforcer",
+  "weaponType": "Shotgun",
+  "weaponName": "Jackie's Shotgun",
+  "description": "Jackie is armed with throwing knives and a powerful shotgun. Her knives can inflict grievous bleeding wounds when embedded in enemies.",
+  "tiers": {
+    "immortal": {
+      "hero": {
+        "power": 2002,
+        "health": 2140,
+        "damage": 170,
+        "armor": 1197,
+        "pellets": 10,
+        "visionRange": 475,
+        "movementLoudnessRadius": 200,
+        "movementSpeed": 190,
+        "movementSpeedAiming": 38,
+        "piercingResistance": 7,
+        "armorValue": 1197,
+        "armorResistance": 8
+      },
+      "ratings": {
+        "firepower": 1045,
+        "armorBreak": 712,
+        "fireRate": 442,
+        "ammoCapacity": 30,
+        "effectiveRange": 559,
+        "aimStability": 233
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 1700, "healthDamageModifier": 1.0, "armorPenetration": 35},
+        "armorBreak": {"piercingPower": 8, "armorDronesDamageModifier": 0.7},
+        "fireRate": {"fireRate": 3.0, "reloadTime": 3.0},
+        "ammoCapacity": {"magazineSize": 4},
+        "effectiveRange": {"firingRange": 160, "aimedFireRange": 160},
+        "aimStability": {
+          "fireSpread": 15,
+          "fireSpreadMoving": 10,
+          "aimedFireSpread": 15,
+          "aimingTime": 1.0,
+          "spreadFactor": 0.5
+        }
+      }
+    },
+    "divine": {
+      "hero": {
+        "power": 2032,
+        "health": 2168,
+        "damage": 172,
+        "armor": 1212,
+        "pellets": 10,
+        "visionRange": 475,
+        "movementLoudnessRadius": 200,
+        "movementSpeed": 190,
+        "movementSpeedAiming": 38,
+        "piercingResistance": 7,
+        "armorValue": 1212,
+        "armorResistance": 8
+      },
+      "ratings": {
+        "firepower": 1050,
+        "armorBreak": 712,
+        "fireRate": 442,
+        "ammoCapacity": 30,
+        "effectiveRange": 559,
+        "aimStability": 233
+      },
+      "weapon": {
+        "firepower": {"damagePerShot": 1720, "healthDamageModifier": 1.0, "armorPenetration": 35},
+        "armorBreak": {"piercingPower": 8, "armorDronesDamageModifier": 0.7},
+        "fireRate": {"fireRate": 3.0, "reloadTime": 3.0},
+        "ammoCapacity": {"magazineSize": 4},
+        "effectiveRange": {"firingRange": 160, "aimedFireRange": 160},
+        "aimStability": {
+          "fireSpread": 15,
+          "fireSpreadMoving": 10,
+          "aimedFireSpread": 15,
+          "aimingTime": 1.0,
+          "spreadFactor": 0.5
+        }
+      }
+    }
+  },
+  "weaponTuning": {
+    "muzzles": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Magnum I",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 7, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Magnum II",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 10, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Magnum III",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 13, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Magnum IV",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 16, "impact": "positive"},
+              {"stat": "armorPenetration", "unit": "fixed", "value": -4, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Vulcan I",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Vulcan II",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Vulcan III",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Vulcan IV",
+            "modifications": [
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Raptor I",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 3, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Raptor II",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Raptor III",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 5, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -8, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Raptor IV",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 6, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Barracuda",
+          "modifications": [
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "firingRange", "unit": "fixed", "value": 18, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": -5, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Havoc",
+          "modifications": [
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -12, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "sights": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Puma I",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 1, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Puma II",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 2, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Puma III",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 3, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 7, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Puma IV",
+            "modifications": [
+              {"stat": "piercingPower", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 9, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Falcon I",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Falcon II",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -4, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Falcon III",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -7, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -9, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Falcon IV",
+            "modifications": [
+              {"stat": "reloadTime", "unit": "percentage", "value": -9, "impact": "positive"},
+              {"stat": "aimedFireRange", "unit": "fixed", "value": -12, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Mamba I",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Mamba II",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -1, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Mamba III",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -2, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Mamba IV",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Radar",
+          "modifications": [
+            {"stat": "reloadTime", "unit": "percentage", "value": -10, "impact": "positive"},
+            {"stat": "piercingPower", "unit": "fixed", "value": 5, "impact": "positive"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": 10, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Joker",
+          "modifications": [
+            {"stat": "reloadTime", "unit": "percentage", "value": -10, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "aimedFireRange", "unit": "fixed", "value": -15, "impact": "negative"},
+            {"stat": "piercingPower", "unit": "fixed", "value": -3, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "springs": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Pulsar I",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 7, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Pulsar II",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 10, "impact": "positive"},
+              {"stat": "fireSpread", "unit": "percentage", "value": 4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Pulsar III",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 13, "impact": "positive"},
+              {"stat": "fireSpread", "unit": "percentage", "value": 7, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Pulsar IV",
+            "modifications": [
+              {"stat": "firingRange", "unit": "fixed", "value": 16, "impact": "positive"},
+              {"stat": "fireSpread", "unit": "percentage", "value": 9, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Vega I",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 3, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Vega II",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 4, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Vega III",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 5, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Vega IV",
+            "modifications": [
+              {"stat": "armorPenetration", "unit": "fixed", "value": 6, "impact": "positive"},
+              {"stat": "healthDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Astra I",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Astra II",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Astra III",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -8, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Astra IV",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "firingRange", "unit": "fixed", "value": -10, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Volta",
+          "modifications": [
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "firingRange", "unit": "fixed", "value": 18, "impact": "positive"},
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "fireSpread", "unit": "percentage", "value": 10, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Buran",
+          "modifications": [
+            {"stat": "armorPenetration", "unit": "fixed", "value": 8, "impact": "positive"},
+            {"stat": "fireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "healthDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "firingRange", "unit": "fixed", "value": -12, "impact": "negative"}
+          ]
+        }
+      ]
+    },
+    "grips": {
+      "lines": [
+        [
+          {
+            "tier": "I",
+            "name": "Bandit I",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Bandit II",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Bandit III",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Bandit IV",
+            "modifications": [
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Maverick I",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Maverick II",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -6, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -4, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Maverick III",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -10, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -5, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Maverick IV",
+            "modifications": [
+              {"stat": "fireSpread", "unit": "percentage", "value": -14, "impact": "positive"},
+              {"stat": "fireRate", "unit": "percentage", "value": -7, "impact": "negative"}
+            ]
+          }
+        ],
+        [
+          {
+            "tier": "I",
+            "name": "Vandal I",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 2, "impact": "positive"}
+            ]
+          },
+          {
+            "tier": "II",
+            "name": "Vandal II",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 4, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 6, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "III",
+            "name": "Vandal III",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 7, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 10, "impact": "negative"}
+            ]
+          },
+          {
+            "tier": "IV",
+            "name": "Vandal IV",
+            "modifications": [
+              {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 9, "impact": "positive"},
+              {"stat": "fireSpreadMoving", "unit": "percentage", "value": 14, "impact": "negative"}
+            ]
+          }
+        ]
+      ],
+      "mythic": [
+        {
+          "tier": "Mythic",
+          "name": "Rogue",
+          "modifications": [
+            {"stat": "fireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": -8, "impact": "negative"}
+          ]
+        },
+        {
+          "tier": "Mythic",
+          "name": "Karma",
+          "modifications": [
+            {"stat": "fireSpread", "unit": "percentage", "value": -15, "impact": "positive"},
+            {"stat": "armorDronesDamageModifier", "unit": "percentage", "value": 10, "impact": "positive"},
+            {"stat": "fireRate", "unit": "percentage", "value": -8, "impact": "negative"},
+            {"stat": "fireSpreadMoving", "unit": "percentage", "value": 15, "impact": "negative"}
+          ]
+        }
+      ]
+    }
+  }
+}

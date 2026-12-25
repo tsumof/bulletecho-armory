@@ -1,0 +1,36 @@
+/* Design tokens: the game's tier, rank and class colours and the fonts. Change a colour here only. */
+:root {
+  --font-body: 'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-title: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --panel: rgba(7, 18, 56, 0.88);
+  --line-soft: rgba(88, 150, 255, 0.32);
+  --rule: rgba(120, 160, 255, 0.14);
+  --text: #eaf1ff;
+  --muted: #a9bbe4;
+  --faint: #7c90c0;
+  --good: #5ee06a;
+  --bad: #ff6b6b;
+  --gold: #f5c232;
+  --t1: #7baaa7;
+  --t2: #6cdd38;
+  --t3: #1a98fc;
+  --t4: #ffc106;
+  --tm: #e8700f;
+  --c-scout: #27c4a8;
+  --c-trooper: #4c8dff;
+  --c-enforcer: #ff7043;
+  --c-gunner: #a86bff;
+  --c-sniper: #ffcc33;
+  --r-common: #7baaa7;
+  --r-rare: #6cdd38;
+  --r-epic: #1a98fc;
+  --r-legendary: #ffc106;
+  --r-mythic: #e8700f;
+  --r-supreme: #f6412d;
+  --r-ultimate: #cd25eb;
+  --r-celestial: #0033d0;
+  --r-stellar: #7221ff;
+  --r-immortal: #79150e;
+  --r-divine: #ffdb56;
+}

@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Bullet Echo gun mods: global configuration",
+  "description": "Settings shared by every hero: mod categories, tiers with their Coil cost, and the raw weapon stats a mod can change.",
+  "type": "object",
+  "required": ["categories", "tiers", "stats"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "categories": {
+      "description": "The 4 mod categories, in the order the game shows them.",
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "name"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/categoryId" },
+          "name": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "tiers": {
+      "description": "Mod tiers in unlock order, with the Coils needed to unlock one mod of that tier.",
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "required": ["id", "coils"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/tierId" },
+          "coils": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "stats": {
+      "description": "Raw weapon stats a mod can change, as listed on the game's weapon info screen.",
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "group", "unit"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "$ref": "#/$defs/statId" },
+          "name": { "description": "Name exactly as the game shows it.", "type": "string", "minLength": 1 },
+          "group": { "$ref": "#/$defs/group" },
+          "unit": { "$ref": "#/$defs/unit" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "categoryId": { "enum": ["muzzles", "sights", "springs", "grips"] },
+    "tierId": { "enum": ["I", "II", "III", "IV", "Mythic"] },
+    "classId": { "enum": ["scout", "trooper", "enforcer", "gunner", "sniper"] },
+    "unit": {
+      "description": "fixed: a flat amount (+18). percentage: a percent change (-7%).",
+      "enum": ["fixed", "percentage"]
+    },
+    "group": {
+      "description": "The bar on the weapon screen that the stat belongs to.",
+      "enum": ["Firepower", "Armor Break", "Fire Rate", "Ammo Capacity", "Effective Range", "Aim Stability"]
+    },
+    "statId": {
+      "enum": [
+        "damagePerShot",
+        "healthDamageModifier",
+        "armorPenetration",
+        "piercingPower",
+        "armorDronesDamageModifier",
+        "fireRate",
+        "reloadTime",
+        "coolingTime",
+        "magazineSize",
+        "firingRange",
+        "aimedFireRange",
+        "fireSpread",
+        "fireSpreadMoving",
+        "aimedFireSpread",
+        "aimingTime",
+        "spreadFactor"
+      ]
+    }
+  }
+}

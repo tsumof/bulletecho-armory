@@ -1,0 +1,160 @@
+/* Hero Collection: hero cards. */
+.cls-h {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 24px 0 10px;
+  font-family: var(--font-title);
+  font-size: 20px;
+  font-weight: 500;
+}
+.cls-h .banner {
+  color: #fff;
+  background: linear-gradient(90deg, #1f56d0, #173f9e);
+}
+.cls-h .banner svg {
+  width: 18px;
+  height: 18px;
+}
+.cls-h .count {
+  color: var(--muted);
+}
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(132px, 1fr));
+  gap: 12px;
+}
+.card {
+  position: relative;
+  display: block;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  text-decoration: none;
+  border: 3px solid #f2c230;
+  border-radius: 4px;
+  background: radial-gradient(
+    circle at 50% 56%,
+    color-mix(in srgb, var(--cc) 78%, #0b1640) 0,
+    color-mix(in srgb, var(--cc) 28%, #0b1640) 46%,
+    #0a1438 82%
+  );
+  box-shadow:
+    inset 0 0 0 1px #6b4d00,
+    0 6px 14px rgba(0, 0, 0, 0.35);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+a.card:hover,
+a.card:focus-visible {
+  transform: translateY(-3px);
+  outline: none;
+  box-shadow:
+    inset 0 0 0 1px #6b4d00,
+    0 0 18px rgba(242, 194, 48, 0.6);
+}
+.card-icon {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.avatar {
+  position: relative;
+  overflow: hidden;
+}
+.avatar i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+}
+.card-icon i {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background-repeat: no-repeat;
+}
+.card-initial {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-title);
+  font-size: clamp(48px, 7vw, 76px);
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow:
+    0 4px 0 rgba(0, 0, 0, 0.25),
+    0 0 26px var(--cc);
+}
+.card-name {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: 80%;
+  padding: 2px 16px 2px 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-title);
+  font-size: 17px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: #fff;
+  background: rgba(5, 12, 40, 0.85);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+.card-cls {
+  position: absolute;
+  right: 6px;
+  top: 6px;
+  width: 22px;
+  height: 22px;
+  color: #fff;
+}
+.card-foot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 18px 8px 6px;
+  font-size: 13px;
+  line-height: 1.2;
+  color: #cfe0ff;
+  background: linear-gradient(180deg, rgba(5, 12, 40, 0), rgba(5, 12, 40, 0.92) 45%);
+}
+.card-saved {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 6px;
+  color: #fff;
+  font-weight: 500;
+}
+.tag {
+  padding: 1px 7px;
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 500;
+  border-radius: 3px;
+}
+.tag-none {
+  color: #d8deea;
+  background: rgba(0, 0, 0, 0.6);
+}
+.card.is-none {
+  border-color: #77735f;
+  filter: grayscale(0.85) brightness(0.6);
+  cursor: not-allowed;
+}

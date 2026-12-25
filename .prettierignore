@@ -1,0 +1,17 @@
+# Generated
+dist/
+dist-server/
+coverage/
+package-lock.json
+
+# Data and docs keep their hand-made layout: one gear piece or mod per line reads better in reviews.
+data/
+docs/
+*.md
+public/
+
+# Folders outside the app
+screenshots/
+source/
+.claude/
+.idea/

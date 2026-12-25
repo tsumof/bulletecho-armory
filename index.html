@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- preview: link preview tags; for a hero's page the server puts its own here (src/server/render/previewTags.ts) -->
+    <title>Armory · Bullet Echo</title>
+    <meta
+      name="description"
+      content="Pick a hero's gun mods and gear, see what the build does, and share it with one link."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Armory · Bullet Echo" />
+    <meta property="og:title" content="Bullet Echo build calculator" />
+    <meta
+      property="og:description"
+      content="Pick a hero's gun mods and gear, see what the build does, and share it with one link."
+    />
+    <meta property="og:image" content="https://bulletecho-armory.vercel.app/img/previews/armory.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- /preview -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#0b1a4a" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500&family=Barlow+Condensed:wght@500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="g-muzzles" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 50h26" />
+          <rect x="36" y="32" width="48" height="36" rx="5" />
+          <path d="M52 32v36M68 32v36" />
+        </g>
+      </symbol>
+      <symbol id="g-sights" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round">
+          <circle cx="50" cy="50" r="28" />
+          <path d="M50 10v20M50 70v20M10 50h20M70 50h20" />
+        </g>
+        <circle cx="50" cy="50" r="5" fill="currentColor" />
+      </symbol>
+      <symbol id="g-springs" viewBox="0 0 100 100">
+        <path
+          d="M10 50 20 24 32 76 44 24 56 76 68 24 80 76 90 50"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="g-grips" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 24h72v18H54l-8 40H26l8-40H14z" />
+          <path d="M54 42c0 10 6 14 14 14" />
+        </g>
+      </symbol>
+      <symbol id="c-scout" viewBox="0 0 100 100">
+        <path
+          d="M20 22l28 28-28 28M52 22l28 28-28 28"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="10"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="c-trooper" viewBox="0 0 100 100">
+        <path
+          d="M50 10l11 25 27 3-20 18 6 27-24-14-24 14 6-27-20-18 27-3z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="c-enforcer" viewBox="0 0 100 100">
+        <path
+          d="M50 10l34 12v26c0 22-15 36-34 44C31 84 16 70 16 48V22z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="8"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="c-gunner" viewBox="0 0 100 100">
+        <path
+          d="M22 88V44c0-12 8-24 8-24s8 12 8 24v44zM42 88V34c0-12 8-24 8-24s8 12 8 24v54zM62 88V44c0-12 8-24 8-24s8 12 8 24v44z"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="7"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="c-sniper" viewBox="0 0 100 100">
+        <g fill="none" stroke="currentColor" stroke-width="8">
+          <circle cx="50" cy="50" r="36" />
+          <circle cx="50" cy="50" r="18" />
+        </g>
+        <circle cx="50" cy="50" r="5" fill="currentColor" />
+      </symbol>
+      <symbol id="i-link" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M10 13.5a4.5 4.5 0 0 0 6.4 0l3.2-3.2a4.5 4.5 0 0 0-6.4-6.4l-1.4 1.4" />
+          <path d="M14 10.5a4.5 4.5 0 0 0-6.4 0l-3.2 3.2a4.5 4.5 0 0 0 6.4 6.4l1.4-1.4" />
+        </g>
+      </symbol>
+      <symbol id="i-save" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 3.5h11l3.5 3.5v12a1.5 1.5 0 0 1-1.5 1.5H5a1.5 1.5 0 0 1-1.5-1.5V5A1.5 1.5 0 0 1 5 3.5z" />
+          <path d="M7.5 3.5v5h8v-5M7.5 20.5v-6h9v6" />
+        </g>
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5" />
+          <path d="M3.5 3.5v5h5" />
+        </g>
+      </symbol>
+      <symbol id="i-back" viewBox="0 0 100 100">
+        <path
+          d="M62 18 30 50l32 32"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="12"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+      <symbol id="i-coil" viewBox="0 0 100 100">
+        <circle cx="50" cy="50" r="42" fill="#f5c232" stroke="#8a5a00" stroke-width="6" />
+        <path
+          d="M24 50l7-16 9 32 9-32 9 32 9-32 9 32 6-16"
+          fill="none"
+          stroke="#6e4200"
+          stroke-width="7"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </symbol>
+    </svg>
+    <div id="app"></div>
+    <noscript><p class="wrap">Armory needs JavaScript.</p></noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

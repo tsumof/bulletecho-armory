@@ -1,0 +1,11 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "vite",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "functions": { "api/build-image.js": { "includeFiles": "public/img/{heroes,gear}/*" } },
+  "rewrites": [
+    { "source": "/img/builds/(.+)", "destination": "/api/build-image" },
+    { "source": "/((?!api/|assets/|img/|_vercel/).+)", "destination": "/api/preview" }
+  ]
+}

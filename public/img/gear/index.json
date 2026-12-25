@@ -1,0 +1,384 @@
+{
+  "description": "Gear images packed into one sprite sheet (sheet.webp) so the page loads a single image. Cells are `cell` px squares with a transparent background, filled row by row from the top left, `cols` per row. Each value below is a cell number (0 is the first cell). common: by common piece id. weaponrySets and personalSets: by set id, then slot; they also hold pieces that aren't in gears.json yet, seen only in a set's popup. squad: one image per squad slot, shared by every hero's squad pieces.",
+  "sheet": "sheet.webp",
+  "cell": 128,
+  "cols": 16,
+  "rows": 18,
+  "common": {
+    "combatHeadband": 0,
+    "protectiveGlasses": 1,
+    "commandersBeret": 2,
+    "tacticalOptics": 3,
+    "specialForcesOptics": 4,
+    "healingImplant": 5,
+    "infantryVest": 6,
+    "regularBodyArmour": 7,
+    "reflexImplant": 8,
+    "bodyArmourImplant": 9,
+    "spikedShoulder": 10,
+    "regularShoulderPad": 11,
+    "specialForcesGloves": 12,
+    "tacticalGloves": 13,
+    "technicalShoulder": 14,
+    "regularBoots": 15,
+    "runnersBoots": 16,
+    "tacticalKneePads": 17,
+    "techKneePads": 18,
+    "precisionImplant": 19,
+    "thugKnuckle": 20,
+    "energyCoil": 21,
+    "personalIdRing": 22,
+    "weddingRing": 23,
+    "lockAmulet": 24,
+    "scanFlashlight": 25,
+    "exploderGadget": 26,
+    "spySphere": 27,
+    "gasGrenade": 28,
+    "echoRadar": 29
+  },
+  "weaponrySets": {
+    "bionicY": {
+      "head": 30,
+      "body": 31,
+      "arm": 32,
+      "leg": 33,
+      "rings": 34,
+      "gadgets": 35
+    },
+    "whiteMarble": {
+      "head": 36,
+      "leg": 37,
+      "rings": 38,
+      "body": 39,
+      "arm": 40,
+      "gadgets": 41
+    },
+    "darkPredator": {
+      "head": 42,
+      "body": 43,
+      "arm": 44,
+      "leg": 45,
+      "rings": 46,
+      "gadgets": 47
+    },
+    "heavyBorg": {
+      "head": 48,
+      "body": 49,
+      "arm": 50,
+      "leg": 51,
+      "rings": 52,
+      "gadgets": 53
+    },
+    "skeleton": {
+      "head": 54,
+      "body": 55,
+      "arm": 56,
+      "leg": 57,
+      "rings": 58,
+      "gadgets": 59
+    }
+  },
+  "personalSets": {
+    "jackieRogue": {
+      "head": 60,
+      "gadgets": 61,
+      "body": 62,
+      "arm": 63,
+      "leg": 64,
+      "rings": 65
+    },
+    "sparkleStorm": {
+      "head": 66,
+      "body": 67,
+      "arm": 68,
+      "leg": 69,
+      "rings": 70,
+      "gadgets": 71
+    },
+    "hurricaneSkirmish": {
+      "head": 72,
+      "body": 73,
+      "arm": 74,
+      "leg": 75,
+      "rings": 76,
+      "gadgets": 77
+    },
+    "shenjiScorched": {
+      "arm": 78,
+      "head": 79,
+      "body": 80,
+      "leg": 81,
+      "rings": 82,
+      "gadgets": 83
+    },
+    "mollyEmerald": {
+      "head": 84,
+      "body": 85,
+      "arm": 86,
+      "leg": 87,
+      "rings": 88,
+      "gadgets": 89
+    },
+    "scratchAdaptive": {
+      "arm": 90,
+      "head": 91,
+      "body": 92,
+      "leg": 93,
+      "rings": 94,
+      "gadgets": 95
+    },
+    "cyclopsInferno": {
+      "body": 96,
+      "head": 97,
+      "arm": 98,
+      "leg": 99,
+      "rings": 100,
+      "gadgets": 101
+    },
+    "arnieDesperado": {
+      "head": 102,
+      "body": 103,
+      "arm": 104,
+      "leg": 105,
+      "rings": 106,
+      "gadgets": 107
+    },
+    "stalkerAnarch": {
+      "head": 108,
+      "body": 109,
+      "arm": 110,
+      "leg": 111,
+      "rings": 112,
+      "gadgets": 113
+    },
+    "blotTwilight": {
+      "head": 114,
+      "body": 115,
+      "arm": 116,
+      "leg": 117,
+      "rings": 118,
+      "gadgets": 119
+    },
+    "bastionSiege": {
+      "head": 120,
+      "body": 121,
+      "arm": 122,
+      "leg": 123,
+      "rings": 124,
+      "gadgets": 125
+    },
+    "ghostFancy": {
+      "body": 126,
+      "arm": 127,
+      "head": 128,
+      "leg": 129,
+      "rings": 130,
+      "gadgets": 131
+    },
+    "leviWoodland": {
+      "body": 132,
+      "head": 133,
+      "arm": 134,
+      "leg": 135,
+      "rings": 136,
+      "gadgets": 137
+    },
+    "fireflyStylish": {
+      "head": 138,
+      "body": 139,
+      "arm": 140,
+      "leg": 141,
+      "rings": 142,
+      "gadgets": 143
+    },
+    "dragoonOutlaw": {
+      "head": 144,
+      "body": 145,
+      "arm": 146,
+      "leg": 147,
+      "rings": 148,
+      "gadgets": 149
+    },
+    "ravenQuarantine": {
+      "head": 150,
+      "body": 151,
+      "arm": 152,
+      "leg": 153,
+      "rings": 154,
+      "gadgets": 155
+    },
+    "docSurvivor": {
+      "head": 156,
+      "body": 157,
+      "arm": 158,
+      "leg": 159,
+      "rings": 160,
+      "gadgets": 161
+    },
+    "slayerSpetsnaz": {
+      "body": 162,
+      "head": 163,
+      "arm": 164,
+      "leg": 165,
+      "rings": 166,
+      "gadgets": 167
+    },
+    "berthaArmy": {
+      "body": 168,
+      "head": 169,
+      "arm": 170,
+      "leg": 171,
+      "rings": 172,
+      "gadgets": 173
+    },
+    "angelNephilim": {
+      "head": 174,
+      "body": 175,
+      "arm": 176,
+      "leg": 177,
+      "rings": 178,
+      "gadgets": 179
+    },
+    "satoshiCyber": {
+      "head": 180,
+      "body": 181,
+      "arm": 182,
+      "leg": 183,
+      "rings": 184,
+      "gadgets": 185
+    },
+    "mirageGlamour": {
+      "body": 186,
+      "head": 187,
+      "arm": 188,
+      "leg": 189,
+      "rings": 190,
+      "gadgets": 191
+    },
+    "smogCursed": {
+      "body": 192,
+      "head": 193,
+      "arm": 194,
+      "leg": 195,
+      "rings": 196,
+      "gadgets": 197
+    },
+    "freddiePsycho": {
+      "head": 198,
+      "body": 199,
+      "arm": 200,
+      "leg": 201,
+      "rings": 202,
+      "gadgets": 203
+    },
+    "tessElectric": {
+      "head": 204,
+      "body": 205,
+      "arm": 206,
+      "leg": 207,
+      "rings": 208,
+      "gadgets": 209
+    },
+    "lynxComposite": {
+      "body": 210,
+      "head": 211,
+      "arm": 212,
+      "leg": 213,
+      "rings": 214,
+      "gadgets": 215
+    },
+    "leviathanSapper": {
+      "body": 216,
+      "head": 217,
+      "arm": 218,
+      "leg": 219,
+      "rings": 220,
+      "gadgets": 221
+    },
+    "aliceMusic": {
+      "head": 222,
+      "body": 223,
+      "leg": 224,
+      "arm": 225,
+      "rings": 226,
+      "gadgets": 227
+    },
+    "twinkleChaotic": {
+      "body": 228,
+      "head": 229,
+      "arm": 230,
+      "leg": 231,
+      "rings": 232,
+      "gadgets": 233
+    },
+    "ramsayOverheated": {
+      "body": 234,
+      "head": 235,
+      "arm": 236,
+      "leg": 237,
+      "rings": 238,
+      "gadgets": 239
+    },
+    "blizzardCryo": {
+      "body": 240,
+      "head": 241,
+      "arm": 242,
+      "leg": 243,
+      "rings": 244,
+      "gadgets": 245
+    },
+    "kwonCatchy": {
+      "head": 246,
+      "body": 247,
+      "arm": 248,
+      "leg": 249,
+      "rings": 250,
+      "gadgets": 251
+    },
+    "bonnieToxic": {
+      "body": 252,
+      "head": 253,
+      "arm": 254,
+      "leg": 255,
+      "rings": 256,
+      "gadgets": 257
+    },
+    "alterIllusive": {
+      "body": 258,
+      "head": 259,
+      "arm": 260,
+      "leg": 261,
+      "rings": 262,
+      "gadgets": 263
+    },
+    "gravielGForce": {
+      "body": 264,
+      "head": 265,
+      "arm": 266,
+      "leg": 267,
+      "rings": 268,
+      "gadgets": 269
+    },
+    "flyntBlazing": {
+      "gadgets": 270,
+      "head": 271,
+      "body": 272,
+      "arm": 273,
+      "leg": 274,
+      "rings": 275
+    },
+    "viShadow": {
+      "head": 276,
+      "body": 277,
+      "arm": 278,
+      "leg": 279,
+      "rings": 280,
+      "gadgets": 281
+    }
+  },
+  "squad": {
+    "injector": 282,
+    "generator": 283,
+    "exploder": 284
+  }
+}

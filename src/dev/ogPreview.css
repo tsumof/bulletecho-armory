@@ -1,0 +1,46 @@
+body {
+  margin: 0;
+  padding: 24px;
+  font:
+    16px/1.4 system-ui,
+    sans-serif;
+  color: #dbdee1;
+  background: #313338;
+}
+a {
+  color: #00a8fc;
+}
+input {
+  width: min(700px, 90%);
+  padding: 6px 8px;
+  font: inherit;
+}
+section {
+  margin-top: 40px;
+}
+.card {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  width: 400px;
+  margin-bottom: 16px;
+  padding: 12px 16px 16px;
+  font-size: 14px;
+  background: #2b2d31;
+  border-left: 4px solid #0b1a4a;
+  border-radius: 4px;
+}
+.card b {
+  color: #00a8fc;
+}
+.card .large {
+  width: 100%;
+  border-radius: 4px;
+}
+.card .small {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 80px;
+  border-radius: 4px;
+}

@@ -1,0 +1,15 @@
+# The Vercel CLI does not read .gitignore, so everything the build doesn't need is listed here.
+.env*
+.DS_Store
+node_modules
+*.md
+/.claude
+/.idea
+/.vscode
+/coverage
+/dist
+/dist-server
+/docs
+/screenshots
+/source
+.gitlab-ci.yml

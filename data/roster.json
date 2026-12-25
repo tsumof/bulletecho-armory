@@ -1,0 +1,62 @@
+{
+  "$schema": "schema/roster.schema.json",
+  "classes": [
+    {"id": "scout", "name": "Scout"},
+    {"id": "trooper", "name": "Trooper"},
+    {"id": "enforcer", "name": "Enforcer"},
+    {"id": "gunner", "name": "Gunner"},
+    {"id": "sniper", "name": "Sniper"}
+  ],
+  "factions": [
+    {"id": "pyro", "name": "P.Y.R.O."},
+    {"id": "renegades", "name": "Renegades"},
+    {"id": "forceAndArms", "name": "Force & Arms"},
+    {"id": "skytech", "name": "Skytech Megacorp"}
+  ],
+  "heroes": [
+    {"id": "alice", "name": "Alice", "class": "scout", "faction": "renegades", "mods": "complete"},
+    {"id": "alter", "name": "Alter", "class": "sniper", "faction": "renegades", "mods": "complete"},
+    {"id": "angel", "name": "Angel", "class": "scout", "faction": "skytech", "mods": "complete"},
+    {"id": "arnie", "name": "Arnie", "class": "enforcer", "faction": "renegades", "mods": "complete"},
+    {"id": "bastion", "name": "Bastion", "class": "gunner", "faction": "skytech", "mods": "complete"},
+    {"id": "bertha", "name": "Bertha", "class": "gunner", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "blizzard", "name": "Blizzard", "class": "sniper", "faction": "skytech", "mods": "complete"},
+    {"id": "blot", "name": "Blot", "class": "sniper", "faction": "skytech", "mods": "complete"},
+    {"id": "bonnie", "name": "Bonnie", "class": "scout", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "cyclops", "name": "Cyclops", "class": "enforcer", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "doc", "name": "Doc", "class": "trooper", "faction": "pyro", "mods": "complete"},
+    {"id": "dragoon", "name": "Dragoon", "class": "gunner", "faction": "renegades", "mods": "complete"},
+    {"id": "firefly", "name": "Firefly", "class": "sniper", "faction": "pyro", "mods": "complete"},
+    {"id": "flynt", "name": "Flynt", "class": "trooper", "faction": "pyro", "mods": "complete"},
+    {"id": "freddie", "name": "Freddie", "class": "scout", "faction": "pyro", "mods": "complete"},
+    {"id": "ghost", "name": "Ghost", "class": "scout", "faction": "renegades", "mods": "complete"},
+    {"id": "graviel", "name": "Graviel", "class": "trooper", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "hurricane", "name": "Hurricane", "class": "enforcer", "faction": "skytech", "mods": "complete"},
+    {"id": "jackie", "name": "Jackie", "class": "enforcer", "faction": "renegades", "mods": "complete"},
+    {"id": "kwon", "name": "Kwon", "class": "gunner", "faction": "renegades", "mods": "complete"},
+    {"id": "levi", "name": "Levi", "class": "trooper", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "leviathan", "name": "Leviathan", "class": "gunner", "faction": "skytech", "mods": "complete"},
+    {"id": "lynx", "name": "Lynx", "class": "sniper", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "mirage", "name": "Mirage", "class": "sniper", "faction": "renegades", "mods": "complete"},
+    {"id": "molly", "name": "Molly", "class": "enforcer", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "ramsay", "name": "Ramsay", "class": "gunner", "faction": "pyro", "mods": "complete"},
+    {"id": "raven", "name": "Raven", "class": "scout", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "satoshi", "name": "Satoshi", "class": "trooper", "faction": "skytech", "mods": "complete"},
+    {"id": "scratch", "name": "Scratch", "class": "enforcer", "faction": "skytech", "mods": "complete"},
+    {"id": "shenji", "name": "Shenji", "class": "enforcer", "faction": "pyro", "mods": "complete"},
+    {"id": "slayer", "name": "Slayer", "class": "sniper", "faction": "forceAndArms", "mods": "complete"},
+    {"id": "smog", "name": "Smog", "class": "gunner", "faction": "pyro", "mods": "complete"},
+    {"id": "sparkle", "name": "Sparkle", "class": "enforcer", "faction": "pyro", "mods": "complete"},
+    {"id": "stalker", "name": "Stalker", "class": "trooper", "faction": "renegades", "mods": "complete"},
+    {"id": "tess", "name": "Tess", "class": "trooper", "faction": "skytech", "mods": "complete"},
+    {"id": "twinkle", "name": "Twinkle", "class": "scout", "faction": "pyro", "mods": "complete"},
+    {"id": "vi", "name": "Vi", "class": "trooper", "faction": "renegades", "mods": "complete"}
+  ],
+  "linkOrder": [
+    "alice", "alter", "angel", "arnie", "bastion", "bertha", "blizzard", "blot",
+    "bonnie", "cyclops", "doc", "dragoon", "firefly", "flynt", "freddie", "ghost",
+    "graviel", "hurricane", "jackie", "kwon", "levi", "leviathan", "lynx", "mirage",
+    "molly", "ramsay", "raven", "satoshi", "scratch", "shenji", "slayer", "smog",
+    "sparkle", "stalker", "tess", "twinkle", "vi"
+  ]
+}

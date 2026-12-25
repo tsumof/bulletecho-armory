@@ -1,0 +1,21 @@
+/* Screen sizes. Imported last so these rules win. */
+@media (max-width: 859px) {
+  .build {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 599px) {
+  .wrap {
+    padding: 12px 10px 24px;
+  }
+  .cards {
+    grid-template-columns: repeat(auto-fill, minmax(98px, 1fr));
+    gap: 8px;
+  }
+  .card-name {
+    font-size: 15px;
+  }
+  .title {
+    font-size: 26px;
+  }
+}

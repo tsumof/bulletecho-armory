@@ -1,0 +1,77 @@
+/* Coil costs dialog. */
+dialog {
+  width: min(92vw, 520px);
+  padding: 0;
+  color: var(--text);
+  background: #0b1a4d;
+  border: 1px solid #58a8ff;
+  border-radius: 6px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+dialog::backdrop {
+  background: rgba(3, 8, 28, 0.65);
+}
+.total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+.total .big {
+  color: var(--gold);
+  font-family: var(--font-title);
+  font-size: 34px;
+  font-weight: 600;
+}
+.ctable {
+  width: 100%;
+  margin-top: 10px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.ctable th {
+  padding: 6px 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 500;
+  text-align: left;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border-bottom: 1px solid var(--line-soft);
+}
+.ctable td {
+  padding: 7px 4px;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: baseline;
+}
+.ctable .num {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.prices {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+}
+.prices li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 8px;
+  border: 1px solid var(--tc);
+  border-radius: 4px;
+  font-size: 14px;
+}
+.prices b {
+  color: var(--tc);
+  font-weight: 500;
+}
+.dlg-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 12px 12px;
+}
