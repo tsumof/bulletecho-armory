@@ -1,4 +1,4 @@
-# Armory
+# Bullet Echo Armory
 
 A calculator for Bullet Echo builds: pick a hero's gun mods and gear, and see what they do to the hero screen values, what the mods cost in Coils, and which set bonuses apply. A build is shared as a link.
 
