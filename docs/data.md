@@ -178,7 +178,7 @@ The codes `a1` to `m2` are the positions that [share links](spec.md#share-url) u
 
 ## Checking the data
 
-Run `npm run validate:data`. CI runs it on every merge request. It checks every file against its schema, then what a schema can't see:
+Run `npm run validate:data`. It checks every file against its schema, then what a schema can't see:
 
 - the roster and the hero files match, and a `complete` hero has all 56 mods with names and effects;
 - no hero id is a reserved URL name, and `linkOrder` names every hero;

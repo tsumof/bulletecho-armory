@@ -4,7 +4,7 @@ How to set up, run, test and build Armory on your machine. What the app does is 
 
 ## Prerequisites
 
-- **Node 24.** The version is in [`.nvmrc`](../.nvmrc), so `nvm use` (or `fnm use`) picks it. Node 22.18 or newer also works: the scripts in `scripts/` are TypeScript that Node runs as it is.
+- **Node 26.** The version is in [`.nvmrc`](../.nvmrc), so `nvm use` (or `fnm use`) picks it. Node 22.18 or newer also works: the scripts in `scripts/` are TypeScript that Node runs as it is.
 - **npm**, which comes with Node.
 
 Nothing else: there is no database and no environment variable. The only server code is the link preview function, which local development doesn't need.
@@ -31,7 +31,7 @@ Open http://localhost:5173. The page reloads when you save a file in `src/` or `
 ```sh
 npm test             # every test once
 npm run test:watch   # re-runs the tests for what you change
-npm run test:ci      # with coverage, as CI runs it; the HTML report is in coverage/index.html
+npm run test:ci      # with coverage; the HTML report is in coverage/index.html
 ```
 
 There are two Vitest projects, set in [`vite.config.ts`](../vite.config.ts):
@@ -54,7 +54,7 @@ npm run check           # TypeScript, for the app and for the scripts
 npm run format          # Prettier and ESLint fixes, written to the files
 ```
 
-Run them before you push; CI runs the same commands. `data/`, `docs/`, Markdown and `public/` are left out of Prettier, so the data keeps its hand-made layout.
+Run them before you push. `data/`, `docs/`, Markdown and `public/` are left out of Prettier, so the data keeps its hand-made layout.
 
 ## Build
 
@@ -115,20 +115,7 @@ docs/                  spec, data docs, glossary, this guide
 - **JSX:** Vite compiles it from the `jsx` options in `tsconfig.json`, so there is no Preact plugin or Babel. Use `class`, not `className`.
 - **Few runtime dependencies:** only `preact`, `@preact/signals` and `@vercel/analytics`. Routing, storage, the double tap and the toast are small utilities in `src/lib`. Ask before adding a package the page loads.
 
-## CI
-
-[`.gitlab-ci.yml`](../.gitlab-ci.yml) runs on merge requests and on the default branch, with Node 24:
-
-| Stage | Job | Command |
-|---|---|---|
-| check | `validate-data` | `npm run validate:data` |
-| check | `lint` | `npm run lint` |
-| check | `typecheck` | `npm run check` |
-| test | `test` | `npm run test:ci`, with JUnit and Cobertura reports in the merge request |
-| build | `build` | `npm run build`, with `dist/` kept for a week |
-
 ## Troubleshooting
 
 - **`node: bad option` or a syntax error in `scripts/`:** Node is older than 22.18. Run `nvm use`.
 - **A hero opens with no mod glyphs or gear images:** the image indexes in `public/img/*/index.json` failed to load; the page then falls back to initials and its own glyphs. Check the browser console.
-- **Tests pass locally but CI fails on `lint`:** run `npm run format` and commit the result.

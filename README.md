@@ -6,7 +6,7 @@ Fan-made, not affiliated with ZeptoLab. Bullet Echo and all game images used her
 
 ## Quick start
 
-Needs Node 24 (see [`.nvmrc`](.nvmrc)).
+Needs Node 26 (see [`.nvmrc`](.nvmrc)).
 
 ```sh
 npm ci
@@ -15,7 +15,7 @@ npm test
 npm run build    # static site in dist/
 ```
 
-The [development guide](docs/development.md) covers the checks, the project structure and CI.
+The [development guide](docs/development.md) covers the checks and the project structure.
 
 Built with [Preact](https://preactjs.com), [Preact Signals](https://preactjs.com/guide/v10/signals/), TypeScript and [Vite](https://vite.dev).
 
